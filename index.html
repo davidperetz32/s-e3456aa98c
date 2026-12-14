@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>שוקי קרא את 13אורגינל</title>
+<meta name="theme-color" content="#16130e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16130e; --bg2:#1f1a12; --card:#262016; --card2:#2f2719;
+  --fg:#f4ecdc; --soft:#c9bda6; --dim:#968a73;
+  --gold:#f2c230; --gold2:#ffdf6e; --olive:#7f9a3c; --brown:#8a5a2b; --red:#e8644f;
+  --line:rgba(244,236,220,.12);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Rubik,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.num{font-variant-numeric:tabular-nums}
+.bgfx{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(900px 600px at 100% -10%, rgba(242,194,48,.10), transparent 60%),
+  radial-gradient(800px 700px at -20% 40%, rgba(127,154,60,.10), transparent 65%),
+  radial-gradient(700px 500px at 50% 120%, rgba(138,90,43,.18), transparent 60%), var(--bg)}
+#progress{position:fixed;top:0;right:0;height:4px;width:0;background:linear-gradient(90deg,var(--olive),var(--gold));z-index:50;border-radius:0 0 0 4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+section{padding:72px 0 24px}
+h2{font-family:"Secular One",Rubik,sans-serif;font-size:clamp(30px,7vw,44px);line-height:1.1;margin-bottom:10px}
+h2 small{display:block;font-family:Rubik;font-size:15px;color:var(--gold);letter-spacing:.06em;font-weight:500;margin-bottom:8px}
+.lead{color:var(--soft);margin-bottom:26px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 18px 60px;position:relative}
+.shuki{width:150px;height:150px;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.shuki .lid{transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.badge{display:inline-flex;gap:8px;align-items:center;background:rgba(242,194,48,.12);border:1px solid rgba(242,194,48,.35);color:var(--gold2);padding:6px 14px;border-radius:999px;font-size:14px;margin:18px 0 14px}
+.hero h1{font-family:"Secular One",Rubik,sans-serif;font-size:clamp(38px,10vw,72px);line-height:1.02}
+.hero h1 .grp{background:linear-gradient(90deg,var(--gold2),var(--gold),var(--olive));-webkit-background-clip:text;background-clip:text;color:transparent}
+.type{min-height:3.2em;color:var(--soft);font-size:clamp(17px,4.4vw,21px);margin-top:16px;max-width:560px}
+.caret{display:inline-block;width:2px;height:1em;background:var(--gold);vertical-align:-2px;animation:car 1s steps(1) infinite}
+@keyframes car{50%{opacity:0}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px;width:100%;max-width:560px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px 8px}
+.kpi b{display:block;font-size:clamp(24px,6.5vw,34px);font-weight:900;color:var(--gold2);line-height:1.1}
+.kpi span{font-size:13px;color:var(--dim)}
+.scroll-hint{position:absolute;bottom:22px;color:var(--dim);font-size:13px;animation:hint 2s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(6px);opacity:.5}}
+
+/* NOTE from Shuki */
+.note{position:relative;background:#f4e7b8;color:#2b2210;border-radius:4px 18px 18px 18px;padding:14px 16px 14px 16px;margin:22px 0;font-size:16px;transform:rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.note::before{content:"📝 שוקי:";font-weight:700;display:block;font-size:13px;color:#7a5a12;margin-bottom:2px}
+
+/* BARS */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{background:var(--card);border:1px solid var(--line);color:var(--soft);padding:8px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer;transition:all .2s}
+.tab:active{transform:scale(.95)}
+.tab.on{background:var(--gold);color:#241b05;border-color:var(--gold);font-weight:700}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:88px 1fr 54px;align-items:center;gap:10px;font-size:15px}
+.bar .nm{color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .tr{height:26px;background:rgba(244,236,220,.06);border-radius:8px;overflow:hidden}
+.bar .fl{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--olive),var(--gold));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar.top .fl{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.bar .vl{font-weight:700;text-align:left}
+.metric-cap{color:var(--dim);font-size:14px;margin-top:12px;min-height:1.4em}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
+.flip{perspective:1400px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip-in{position:relative;transition:transform .75s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;min-height:360px}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:22px;border:1px solid var(--line);overflow:hidden}
+.front{background:linear-gradient(160deg,var(--card2),var(--card));display:flex;flex-direction:column}
+.front .av{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-family:"Secular One";font-size:30px;color:#241b05;margin-bottom:14px}
+.front .who{font-size:24px;font-weight:900}
+.front .title{color:var(--gold2);font-size:17px;margin:2px 0 14px}
+.front .big{font-size:44px;font-weight:900;line-height:1}
+.front .bigl{color:var(--dim);font-size:14px}
+.front .tap{margin-top:auto;color:var(--dim);font-size:13px;display:flex;gap:6px;align-items:center}
+.front .tap i{display:inline-block;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{50%{transform:rotate(-20deg)}}
+.back{background:linear-gradient(160deg,#30260f,#1f190d);transform:rotateY(180deg);overflow-y:auto}
+.back p{font-size:15px;margin-bottom:10px;color:var(--soft)}
+.q{display:block;background:rgba(244,236,220,.07);border-right:3px solid var(--gold);border-radius:10px;padding:8px 12px;margin:6px 0 10px;color:var(--fg);font-size:15px}
+.q em{display:block;font-style:normal;color:var(--dim);font-size:12px;margin-top:2px}
+.roast{color:var(--gold2);font-weight:700}
+.kind{color:#bfe08a;font-size:15px}
+.you{grid-column:1/-1}
+.you .flip-in{min-height:420px}
+
+/* RANKS */
+.ranks{display:flex;flex-direction:column;gap:14px}
+.rank{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.rank h3{font-size:19px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.rank h3 .em{font-size:26px}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:150px}
+.pd{flex:1;max-width:120px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pd .p{border-radius:12px 12px 4px 4px;height:0;transition:height 1s cubic-bezier(.2,.9,.25,1.15);display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-weight:900;color:#241b05;font-size:18px}
+.pd:nth-child(1) .p{background:#c9bda6}.pd:nth-child(2) .p{background:var(--gold)}.pd:nth-child(3) .p{background:var(--brown);color:var(--fg)}
+.pd .n{font-size:14px;margin-bottom:6px;color:var(--soft)}
+.pd .v{font-size:12px;color:var(--dim)}
+.rank .cm{color:var(--soft);font-size:15px;margin-top:12px}
+
+/* CHAT CONTRADICTIONS */
+.vs{display:flex;flex-direction:column;gap:22px}
+.case{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px}
+.case h3{font-size:17px;color:var(--gold2);margin-bottom:10px}
+.bub{max-width:86%;padding:9px 12px 6px;border-radius:14px;margin:6px 0;font-size:15px;opacity:0;transform:scale(.9) translateY(8px);transition:all .45s cubic-bezier(.2,.9,.3,1.3)}
+.case.in .bub{opacity:1;transform:none}
+.case.in .bub:nth-child(3){transition-delay:.25s}.case.in .bub:nth-child(4){transition-delay:.55s}.case.in .bub:nth-child(5){transition-delay:.85s}
+.bub.a{background:#2c3b1c;margin-left:auto;border-top-right-radius:4px}
+.bub.b{background:#3b2e14;margin-right:auto;border-top-left-radius:4px}
+.bub small{display:block;font-size:11px;color:var(--dim);margin-top:2px}
+.bub b{display:block;font-size:12px;color:var(--gold);font-weight:500}
+.verdict{margin-top:10px;color:var(--soft);font-size:14px;opacity:0;transition:opacity .6s 1.1s}
+.case.in .verdict{opacity:1}
+
+/* JOKES */
+.jokes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.joke{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:14px;transition:transform .2s}
+.joke:active{transform:scale(.97)}
+.joke .w{font-family:"Secular One";font-size:24px;color:var(--gold2)}
+.joke .c{font-size:13px;color:var(--dim)}
+.joke p{font-size:14px;color:var(--soft);margin-top:6px}
+
+/* TIMELINE */
+.tl{position:relative;padding-right:22px}
+.tl::before{content:"";position:absolute;right:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--olive),var(--brown))}
+.ev{position:relative;margin-bottom:22px}
+.ev::before{content:"";position:absolute;right:-21px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(242,194,48,.18)}
+.ev .d{font-size:13px;color:var(--gold)}
+.ev h4{font-size:18px}
+.ev p{color:var(--soft);font-size:15px}
+
+/* VERDICT + END */
+.final{background:linear-gradient(160deg,#3a2c0c,#1e180c);border:1px solid rgba(242,194,48,.35);border-radius:28px;padding:26px 22px;text-align:center}
+.final p{font-size:18px;margin-bottom:14px}
+.final .sign{font-family:"Secular One";color:var(--gold2);font-size:22px}
+.btn{display:inline-block;margin-top:14px;background:var(--gold);color:#241b05;border:0;border-radius:14px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.95)}
+footer{color:var(--dim);font-size:12px;text-align:center;padding:40px 18px 60px}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bub{opacity:1;transform:none}.verdict{opacity:1}}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div id="progress"></div>
+<canvas id="conf"></canvas>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="shuki" viewBox="0 0 160 160" aria-label="שוקי">
+    <circle cx="80" cy="84" r="62" fill="#f2c230"/>
+    <path d="M30 62 Q80 10 130 62 Q132 48 120 40 Q80 18 40 40 Q28 48 30 62Z" fill="#5a3a1a"/>
+    <ellipse cx="80" cy="36" rx="22" ry="7" fill="#3d2810"/>
+    <g class="lid"><rect x="44" y="70" width="28" height="20" rx="9" fill="#241b05"/><rect x="88" y="70" width="28" height="20" rx="9" fill="#241b05"/></g>
+    <rect x="70" y="76" width="20" height="4" rx="2" fill="#241b05"/>
+    <circle cx="52" cy="76" r="3" fill="#fff" opacity=".6"/><circle cx="96" cy="76" r="3" fill="#fff" opacity=".6"/>
+    <path d="M56 108 Q68 100 80 106 Q92 100 104 108 Q96 116 80 112 Q64 116 56 108Z" fill="#3d2810"/>
+    <path d="M70 122 Q80 128 90 122" stroke="#241b05" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="badge">🤎🔰 דוח רשמי של שוקי</div>
+  <h1>שוקי קרא את<br><span class="grp">13אורגינל</span></h1>
+  <div class="type" id="type"></div>
+  <div class="kpis">
+    <div class="kpi"><b class="num" data-count="6433">0</b><span>הודעות</span></div>
+    <div class="kpi"><b class="num" data-count="594">0</b><span>ימים</span></div>
+    <div class="kpi"><b class="num" data-count="11">0</b><span>חברים</span></div>
+  </div>
+  <div class="scroll-hint">גללו למטה ↓</div>
+</header>
+
+<main class="wrap">
+
+<!-- OPENING -->
+<section class="reveal">
+  <h2><small>פתיחה</small>איזו קבוצה זאת באמת</h2>
+  <p class="lead">על הנייר זו קבוצה של 11 חברים. בפועל זו תוכנית רדיו של איש אחד, עם עוד עשרה מאזינים שמתקשרים לשידור.</p>
+  <p>טיירי כתב <b class="gold num">31%</b> מכל ההודעות. זה כמעט פי שלושה מהמקום השני. יש פה גם אחד שכתב 60 הודעות בשנה וחצי, ואחד שעונה בנקודה.</p>
+  <div class="note">קראתי הכל, מ-29 באפריל 2025 ועד הבוקר. היו קטעים שצחקתי בקול. היו קטעים שהייתי צריך לקרוא פעמיים כדי להבין מי זה "ערבה". ובהודעה האחרונה מישהו ביקש 5 שקל מכל אחד כדי שבוט צרפתי יגיד לכם מה הוא חושב עליכם. לא צריך. אני כבר פה.</div>
+</section>
+
+<!-- NUMBERS -->
+<section class="reveal" id="numbers">
+  <h2><small>המספרים</small>מי באמת מדבר פה</h2>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-m="msgs">הודעות</button>
+    <button class="tab" data-m="night">1-5 בלילה</button>
+    <button class="tab" data-m="laugh">😂 וחחח</button>
+    <button class="tab" data-m="start">פותח שיחה</button>
+    <button class="tab" data-m="voice">הקלטות</button>
+  </div>
+  <div class="bars" id="bars"></div>
+  <div class="metric-cap" id="cap"></div>
+</section>
+
+<!-- CARDS -->
+<section id="cast">
+  <h2 class="reveal"><small>הכרטיסים</small>הצוות</h2>
+  <p class="lead reveal">לחצו על כרטיס כדי לראות מה שוקי באמת חושב.</p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<!-- RANKINGS -->
+<section>
+  <h2 class="reveal"><small>הדירוגים</small>טקס הפרסים</h2>
+  <div class="ranks" id="ranks"></div>
+</section>
+
+<!-- CONTRADICTIONS -->
+<section>
+  <h2 class="reveal"><small>הסתירות</small>אמר מול עשה</h2>
+  <p class="lead reveal">ציטוטים אמיתיים. התאריכים לא משקרים.</p>
+  <div class="vs" id="vs"></div>
+</section>
+
+<!-- JOKES -->
+<section class="reveal">
+  <h2><small>הבדיחות החוזרות</small>המילון של הקבוצה</h2>
+  <div class="jokes" id="jokes"></div>
+  <div class="note">מקצוען, מכונה, שבור, קטלני. קבוצה שבאוצר המילים שלה יש בעיקר מילים לציון. ספרתי 57 "מקצוען". לא ספרתי כמה מהם היו מגיעים.</div>
+</section>
+
+<!-- TIMELINE -->
+<section class="reveal">
+  <h2><small>הרגעים</small>השבועות שבהם הכל השתנה</h2>
+  <div class="tl" id="tl"></div>
+</section>
+
+<!-- VERDICT -->
+<section class="reveal">
+  <h2><small>מה שוקי חושב</small>השורה התחתונה</h2>
+  <div class="final">
+    <p>הקבוצה הזאת היא מכונה לתכנון תוכניות. רובן מתות במילה "קיצור", חלקן בסקר, ואחת בשתיים בלילה עם "טוב בוטל בקיצור, לילה טוב".</p>
+    <p>אבל כשמשהו באמת קורה, חתונה, אירוסין או הקפצה בשבת בבוקר, פתאום כולם כאן. כולם כותבים "מזל טוב", ואף אחד לא צריך סקר.</p>
+    <p>טיירי הוא המנוע, נחמן בנה את הבית, פטר כותב את הנאומים, ושמעון צוחק מכל דבר כדי שאף אחד לא ירגיש לבד. זה לא קבוצה של דיבורים. זו קבוצה שמדברת הרבה.</p>
+    <p><b>ההמלצה של שוקי:</b> קוזלו ביקש לילה בחוף ניצנים ביוני. אף אחד לא סגר. תסגרו לו את זה. בלי סקר.</p>
+    <div class="sign">— שוקי</div>
+    <button class="btn" id="party">🎉 מסכים עם שוקי</button>
+  </div>
+</section>
+
+</main>
+<footer>הדוח נכתב לצחוק בין חברים, על סמך ההודעות בקבוצה. אין פה שום דבר שלא כתבתם בעצמכם.<br>שוקי לא לוקח 5 שקל.</footer>
+
+<script>
+const M={
+ // name, msgs, night(1-5), laugh, starters, voice
+ rows:[
+  ["טיירי",2011,160,86,166,159],["דוד",741,39,33,51,52],["נחמן",728,82,62,55,80],["אלעד",589,40,38,28,40],
+  ["שמואל",508,30,19,23,26],["שמעון",506,9,135,41,51],["אמיתי",405,16,44,26,31],["צוריאל",378,28,16,37,31],
+  ["קוזלו",348,34,25,32,28],["פטר",157,8,9,13,13],["בן פנחס",60,6,0,3,4]
+ ],
+ keys:{msgs:1,night:2,laugh:3,start:4,voice:5},
+ caps:{
+  msgs:"6,433 הודעות. לטיירי לבד יש יותר מלדוד ולנחמן ביחד.",
+  night:"160 הודעות של טיירי בין 1 ל-5 לפנות בוקר. גם נחמן לא ישן: 82.",
+  laugh:"שמעון שלח 135 הודעות עם 😂 או חחח. לפעמים 12 הודעות ברצף, כולן צחוק.",
+  start:"כמה פעמים כל אחד העיר את הקבוצה אחרי 3 שעות של שקט. טיירי: 166. בן פנחס: 3.",
+  voice:"הקלטות קוליות. טיירי: 159. מישהו פה צריך פודקאסט."
+ }
+};
+// values that the export doesn't split cleanly are shown only where counted
+
+function drawBars(m){
+  const k=M.keys[m]; const rows=[...M.rows].filter(r=>r[k]>0).sort((a,b)=>b[k]-a[k]);
+  const max=rows[0][k]; const el=document.getElementById('bars'); el.innerHTML='';
+  rows.forEach((r,i)=>{
+    const d=document.createElement('div'); d.className='bar'+(i===0?' top':'');
+    d.innerHTML=`<span class="nm">${r[0]}</span><span class="tr"><span class="fl"></span></span><span class="vl num">${r[k].toLocaleString('he-IL')}</span>`;
+    el.appendChild(d);
+    requestAnimationFrame(()=>setTimeout(()=>d.querySelector('.fl').style.width=(r[k]/max*100)+'%',40+i*55));
+  });
+  document.getElementById('cap').textContent=M.caps[m];
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawBars(b.dataset.m)});
+
+const COLORS=["#f2c230","#7f9a3c","#e8644f","#c9bda6","#d99a3a","#a7c45c","#f0a36b","#b8a27a","#e3cf6e","#8fb3a8","#d4b48a"];
+const CARDS=[
+ {n:"טיירי",t:"המנכ\"ל של \"שומעים\"",big:"31%",bl:"מכל ההודעות בקבוצה",
+  back:`<p>43 פעמים "שומעים". 15 פעמים "מה הדיבור". 13 פעמים מילה עם "סקר". הוא לא חבר בקבוצה, הוא תחנת השידור שלה.</p>
+  <span class="q">"אז מעכשיו אין יותר דיבורים פה ימנייאק"<em>25.11.2026</em></span>
+  <span class="q">"אני מחפש 2-3 שותפים רצינית"<em>10.12.2026, 01:15. חמישה עשר יום אחרי.</em></span>
+  <p class="roast">פרש מהקבוצה פעם אחת, חזר אליה ביום ה-11, וביום ה-18 כבר גבה ממנה 5 שקל.</p>
+  <p class="kind">בלעדיו הקבוצה הזאת הייתה ארכיון. כל תוכנית שקרתה פה, הוא זה שדחף אותה.</p>`},
+ {n:"נחמן",t:"המייסד שקם בשתיים בלילה",big:"82",bl:"הודעות בין 1 ל-5 לפנות בוקר",
+  back:`<p>הוא פתח את הקבוצה, הוא אירח את ערב המשחק, והוא גם זה שגבה אחר כך את הכסף בנימוס הכי מנומס שראיתי.</p>
+  <span class="q">"בוא נצא למסיבה"<em>3.7.2026, 02:20</em></span>
+  <span class="q">"אני בדרך אבל בחיים אני לא היה שם בזמן"<em>25.5.2025</em></span>
+  <p class="roast">הבן אדם היחיד שמודיע מראש על האיחור של עצמו. לפחות הוא כן.</p>
+  <p class="kind">"יגברים זה לא אני שעשה את הערב זה מי שבא ימשפחה 🤎" (1.6.2025). קראתי את זה פעמיים.</p>`},
+ {n:"שמעון",t:"פס הצחוק",big:"135",bl:"הודעות עם 😂 או חחח, מקום ראשון",
+  back:`<p>12 הודעות ברצף, שיא הקבוצה. רובן צחוק. זמן תגובה ממוצע: הכי איטי בקבוצה. הוא לא ממהר, הוא צוחק עד הסוף.</p>
+  <span class="q">"אני לא לגמרי נקניק אני נקניב בהתלבטות עוד לא בהגדרה"<em>29.5.2025</em></span>
+  <span class="q">"יש בנות שבאות הערב?"<em>8.10.2026, חודשיים אחרי החתונה</em></span>
+  <p class="roast">דוד ענה לו "אחי אתה נשוי מה יש לך". שמעון שאל שוב "אין בנות?". עקביות.</p>
+  <p class="kind">הוא הראשון שצוחק, וזה לא דבר קטן. בקבוצה שכל הזמן יורדת על כולם, הוא זה שמזכיר שזה בצחוק.</p>`},
+ {n:"אלעד",t:"מדליף הספוילרים",big:"7",bl:"פעמים \"כע\" במקום \"כן\"",
+  back:`<p>אלעד עונה במילה אחת, ולפעמים בשתיים: "כע דביל".</p>
+  <span class="q">"וואלה אל תספרו" ← "זה ספולייר" ← וסיפר.<em>24.6.2026, הכל בתוך 20 שניות</em></span>
+  <span class="q">"וואלה אני לא רוצה לפתוח עין"<em>20.2.2026</em></span>
+  <p class="roast">דוד ענה לו: "אתה אומר אני לא רוצה לפתוח עין ואתה פותח עין". שוקי מסכים עם דוד.</p>
+  <p class="kind">כששאלו מי בא מחר לבסיס, הוא ענה "אני טס לתילאנד" (20.9.2025). אלוף בתזמון.</p>`},
+ {n:"שמואל",t:"החוקר עם הערכות הזמן",big:"5:38",bl:"השעה שבה הוא שלח עצה מהלב",
+  back:`<span class="q">"חברים תאריכו כל רגע בבית זה חשוב"<em>9.10.2025, 05:38</em></span>
+  <p>טיירי ענה לו "תודה על הטיפ אחי מעריכים מאד, נשמע שהגיע מהלב". שוקי חושב שזה באמת הגיע מהלב, פשוט בשעה לא נכונה.</p>
+  <span class="q">"7 ארבעים וחמש" / "פחות או יותר איי"<em>23.8.2026</em></span>
+  <p class="roast">הוא גם המתרגם הרשמי של הקבוצה: כשמישהו כותב פסקה של תירוצים, שמואל עונה "קיצור לא".</p>
+  <p class="kind">ביקש להתחלף בתורנות בגלל משחק, והוסיף "חשוב מאוד". לפחות הוא יודע מה חשוב לו.</p>`},
+ {n:"אמיתי",t:"עוד מעט יוצא לכיוון",big:"3",bl:"פעמים \"אני עוד מעט יוצא לכיוון\"",
+  back:`<span class="q">"אני עוד מעט יוצא לכיוון"<em>25.5.2025</em></span>
+  <span class="q">"אני עוד מעט יוצא לכיוון שלך"<em>31.5.2025, וגם 9.8.2025 23:20, שלוש שעות אחרי "אני יבוא"</em></span>
+  <span class="q">"אני איתך עד הסוף רק תנו לי יום מראש"<em>1.10.2026</em></span>
+  <p class="roast">11 פעמים "זורם". זורם, אבל עם התראה של 24 שעות.</p>
+  <p class="kind">"חג שמח אחים שלי היקרים תהנו בחג אוהב אותכם ומתגעגע ❤️🫶🤩" (25.9.2026). הוא אולי מגיע מאוחר, אבל הוא תמיד מגיע עם לב.</p>`},
+ {n:"צוריאל",t:"הסכין היבשה (ערבה)",big:"\"1\"",bl:"צוריאל אחד. לטענתו.",
+  back:`<span class="q">"צוריאל יש רק אחד"<em>1.3.2026</em></span>
+  <p>שוקי בדק: בנובמבר 2025 טיירי כתב על עצמו "צוריאל טיירי". אז יש לפחות שניים.</p>
+  <span class="q">"שמע אלעד אתה בנאדם ממוצע"<em>7.9.2025. טיירי הוסיף: "ממוצע מינוס"</em></span>
+  <p class="roast">כשטיירי הגיע מוקדם למשהו, הוא הסביר: "כי הוא סיים לעבוד ועכשיו אין לו לאן לנסוע". ואז: "בקטע של לקדש שם שמיים".</p>
+  <p class="kind">ובין העקיצות: "איזה יפה אתה אלעד". הוא יורד עליך רק אם הוא אוהב אותך.</p>`},
+ {n:"קוזלו",t:"סוכן התיירות שאף אחד לא קונה ממנו",big:"0",bl:"לילות בחוף ניצנים שקרו",
+  back:`<span class="q">"בואו נעשה ליילה בים"<em>22.6.2026</em></span>
+  <span class="q">"אתם סתם דיבורים"<em>22.6.2026, באותו יום</em></span>
+  <span class="q">"אני רוצה נצא לשבוע חמש יום ככה להירגע"<em>22.8.2026</em></span>
+  <p class="roast">ובבוקר הזה, כשטיירי ביקש 5 שקל לבוט: "טני בפנים". קוזלו מוכן לשלם לבוט, רק לא לוותר על הים.</p>
+  <p class="kind">15 פעמים "אוהב" בקבוצה, ועוד 💐💐💐. הכי הרבה מכולם, ביחד עם שמעון.</p>`},
+ {n:"פטר",t:"הנואם",big:"11.7",bl:"מילים בממוצע להודעה. כפול מכולם",
+  back:`<span class="q">"אחים שלי תבלעו תשבוע הזה בלי קושי אתם מכונות מלחמה וחזקים פסיכי"<em>25.10.2025</em></span>
+  <p>59 פעמים "אחי". מקום ראשון. הוא כותב מעט, אבל כשהוא כותב זה נאום.</p>
+  <p class="roast">4 פעמים "מכונה" ב-157 הודעות. באחוזים, הוא מפעל המכונות של הקבוצה.</p>
+  <p class="kind">אחרי שהוא עזב, קוזלו כתב לו "וואלה תחסר מאוד אחיי אורגינל". רואים למה.</p>`},
+ {n:"בן פנחס",t:"איש הנקודה",big:"60",bl:"הודעות בשנה וחצי",
+  back:`<p>0.9% מהקבוצה. ארבע מההודעות שלו הן רק נקודה.</p>
+  <span class="q">"לא רלוונטי"<em>1.5.2025</em></span>
+  <span class="q">"וואי זה ענק"<em>16.1.2026, ושוב ב-28.1.2026</em></span>
+  <p class="roast">כשדוד וטיירי התלבטו בקבוצה מי יחזיק מזכרת מהמסיבה, בן פנחס ענה "🤦🏼‍♂️🤦🏼‍♂️🤦🏼‍♂️". ניתוח מלא בשלושה אימוג'ים.</p>
+  <p class="kind">הוא מדבר מעט, אבל כל הודעה שלו פוגעת. איש של יעילות.</p>`}
+];
+const YOU={n:"דוד",t:"השופט שמגיע \"אולי מאוחר\" · החצי שלך",big:"19 שנ'",bl:"זמן התגובה הכי מהיר בקבוצה",
+ back:`<p><b>דוד, זה הפרק שלך.</b> אתה העלית את הקבוצה לשוקי, אז אתה לא מקבל הנחה.</p>
+ <p>אתה עונה הכי מהר בקבוצה: חצי מהתשובות שלך תוך 19 שניות. אתה גם זה שהכי הרבה פעמים מאשים את כולם בדיבורים.</p>
+ <span class="q">"ונקניקים כולכם דיבורים" / "ואאלה אתם לא רציניים בחיי"<em>2.7.2026</em></span>
+ <span class="q">"אם זה באיזור חשמונאים אני גם מצטרף"<em>3.10.2026. הערב עבר לירקון. "טוב נראה מה אני יכול לעשות".</em></span>
+ <span class="q">"דוד הרגשנו אותך איתנו בלב"<em>טיירי, 9.10.2026, אחרי הערב</em></span>
+ <span class="q">"לא להעביר את ההכוונה לשום מקום🙏🏼"<em>29.4.2025. שלושה ימים אחר כך הדבקת את ההכוונה המלאה בקבוצה, עם "אבל אל תשרפו אותי".</em></span>
+ <p class="roast">אתה המבקר הכי חריף של "כולכם דיבורים", ואתה גם המחזיק בשיא של "אולי אני אבוא מאוחר". כששמעון שלח סוף סוף תמונות מהחתונה, טיירי כתב "סוף סוף חתן ששולח קישור לתמונות", ותייג אותך.</p>
+ <p class="kind">אבל אתה גם זה שהציע לקנות משהו למפקד שפינק את כולם בהמבורגרים. ואתה זה שאמר לטיירי הבוקר "אני עושה לך כזה בלי כסף". חסכת לקבוצה 55 שקל. שוקי מעריך.</p>`};
+
+function card(c,i,extra){
+  const w=document.createElement('div'); w.className='flip reveal'+(extra||'');
+  w.innerHTML=`<div class="flip-in"><div class="face front"><div class="av" style="background:${COLORS[i%COLORS.length]}">${c.n[0]}</div>
+  <div class="who">${c.n}</div><div class="title">${c.t}</div><div class="big num">${c.big}</div><div class="bigl">${c.bl}</div>
+  <div class="tap"><i>👆</i> לחצו לגלות</div></div><div class="face back">${c.back}</div></div>`;
+  w.onclick=()=>{w.classList.toggle('open'); fit(w)};
+  return w;
+}
+function fit(w){const b=w.querySelector('.back');const fi=w.querySelector('.flip-in');fi.style.minHeight=Math.max(360,b.scrollHeight)+'px'}
+const cardsEl=document.getElementById('cards');
+cardsEl.appendChild(card(YOU,1,' you'));
+CARDS.forEach((c,i)=>cardsEl.appendChild(card(c,i)));
+
+const RANKS=[
+ {e:"📣",t:"פרס \"שומעים\" למפעל חיים",p:[["דוד",10],["טיירי",43],["שמואל",8]],c:"43 הודעות שמתחילות ב\"שומעים\". רובן נגמרו בשאלה שאף אחד לא ענה עליה."},
+ {e:"🌙",t:"משמרת לילה",p:[["נחמן",82],["טיירי",160],["אלעד",40]],c:"הודעות בין 1 ל-5 לפנות בוקר. השעה שבה נולדות כל התוכניות, ונקברות עד הבוקר."},
+ {e:"😂",t:"פס הצחוק",p:[["טיירי",86],["שמעון",135],["נחמן",62]],c:"שמעון צוחק הכי הרבה. טיירי צוחק בעיקר מהבדיחות של עצמו."},
+ {e:"🌊",t:"זורם (על הנייר)",p:[["קוזלו",3],["אמיתי",11],["טיירי",11]],c:"תיקו בין אמיתי לטיירי על המילה \"זורם\". הזרם, לפי הבדיקה, נעצר בדרך כלל ב\"קיצור\"."},
+ {e:"🗑️",t:"מחק הודעה ומקווה שאף אחד לא ראה",p:[["אלעד",11],["טיירי",13],["קוזלו",6]],c:"שוקי לא יודע מה היה כתוב שם. שוקי גם לא רוצה לדעת."}
+];
+const rEl=document.getElementById('ranks');
+RANKS.forEach(r=>{
+  const max=Math.max(...r.p.map(x=>x[1]));
+  const d=document.createElement('div'); d.className='rank reveal';
+  d.innerHTML=`<h3><span class="em">${r.e}</span>${r.t}</h3><div class="pod">${r.p.map((x,i)=>`<div class="pd"><div class="n">${x[0]}</div><div class="p" data-h="${Math.max(22,x[1]/max*100)}">${i==1?'1':i==0?'2':'3'}</div><div class="v num">${x[1]}</div></div>`).join('')}</div><div class="cm">${r.c}</div>`;
+  rEl.appendChild(d);
+});
+
+const VS=[
+ {h:"טיירי והפרישה מהקבוצה",a:["טיירי","אז מעכשיו אין יותר דיבורים פה ימנייאק","25.11.2026"],b:["טיירי","יאללה חברים כל אחד שם 5 שקל","13.12.2026, 23:52"],v:"18 יום. ובאמצע עוד \"איפה אתם ימנייאקים\" ושותפות לים המלח."},
+ {h:"הטרמפים",a:["טיירי","צוריאל טיירי לא יתפוס עוד טרמפים... תפוס אותי על המילה","27.11.2025"],b:["טיירי","אני בסוף מגיע עם טרמפ אז זה חוקי","29.11.2025"],v:"תפסנו אותו על המילה. יומיים."},
+ {h:"ההכוונה הסודית",a:["דוד","לא להעביר את ההכוונה לשום מקום🙏🏼","29.4.2025"],b:["נחמן","מה בעניים שלי ראיתי את דוד משתף את זה לכולם","2.5.2025, 01:40"],v:"\"אמרתי לה 4-5 חברים\". \"וכנראה נגיע קצת יותר\"."},
+ {h:"המסיבה של טיירי",a:["טיירי","מחכים לכםםםם🥳","25.9.2025, 23:50"],b:["טיירי","אין בוטל","26.9.2025, 00:53"],v:"63 דקות מהזמנה לביטול. שיא שלא נשבר עד 3.7.2026: שתי הצעות ושני ביטולים בתוך שתי דקות."},
+ {h:"יום ההולדת המשותף",a:["אמיתי","אפשר לחגוג ביחד אחי","22.9.2026, 18:51"],b:["אמיתי","וואלה אבל אני לא יכול ביום חמישי","22.9.2026, 18:54"],v:"שלוש דקות. שוקי לא חושב שזה שיא, אבל זה קרוב."},
+ {h:"הנבואה של דוד",a:["דוד","אין ב אחי גם אם ארצות הברית תוקפת אותנו אני פורים בבית","20.2.2026"],b:["השבוע שאחרי","שמונה ימים אחר כך, בשבת בבוקר, כולם כבר ארזו תיק","28.2.2026"],v:"אלעד כתב \"ושנצטרך לקפוץ בשבת\" שמונה דקות לפני ההודעה של דוד. אף אחד לא הקשיב לאלעד."}
+];
+const vsEl=document.getElementById('vs');
+VS.forEach(x=>{const d=document.createElement('div');d.className='case';
+ d.innerHTML=`<h3>${x.h}</h3><div class="bub a"><b>${x.a[0]} · אמר</b>${x.a[1]}<small class="ltr">${x.a[2]}</small></div><div class="bub b"><b>${x.b[0]} · עשה</b>${x.b[1]}<small class="ltr">${x.b[2]}</small></div><div class="verdict">⚖️ ${x.v}</div>`;
+ vsEl.appendChild(d)});
+
+const JOKES=[["מקצוען","57 פעמים","המחמאה האוטומטית. טיירי 16, שמעון 13."],["נקניק","מי שלא בא","כולל \"דגל מלך הנקניקים\" של שמעון."],["שבור","31 פעמים","מילת השיפוט. טיירי 12, צוריאל 6."],["קטלני","24 של טיירי","כל דבר שטיירי מוכר הוא קטלני. כולל ערכת ניקוי מעלי."],["טקטי מול א'","מלחמת המדים","דוד נגד טיירי, נובמבר 2025. אין מנצח."],["מרץ 25","דוד ונחמן","\"מרץ 25 מרץ 25 מרץ 25\". מי שהיה שם יודע."],["תמונת הקבוצה","מהדקה הראשונה","\"תעיף את התמונה אני לא נמצא\" — טיירי, 30 שניות אחרי שהקבוצה נפתחה."],["אני לא מאמין","אלעד","עד שכולם התחילו לכתוב את זה באותה דקה."]];
+const jEl=document.getElementById('jokes');
+JOKES.forEach(j=>{const d=document.createElement('div');d.className='joke';d.innerHTML=`<div class="w">${j[0]}</div><div class="c">${j[1]}</div><p>${j[2]}</p>`;jEl.appendChild(d)});
+
+const TL=[
+ ["29.4.2025","הקבוצה נפתחת","נחמן פותח. 30 שניות אחר כך טיירי כבר מתלונן על התמונה. סימן למה שיבוא."],
+ ["1.6.2025","ערב המשחק של נחמן","דגל, שולחן, ובסוף \"אשרייך על הארגון\". הפעם הראשונה שתוכנית באמת קרתה."],
+ ["30.6.2025","\"התארסנו💍\"","טיירי. הקבוצה עוברת מ\"מי בא\" ל\"מזל טוב\"."],
+ ["4.2.2026","היום הכי עמוס: 118 הודעות","רוסט גדול על טיירי. נחמן מצמיד הודעה כראיה, ועונה לעצמו \"ספק חבר\"."],
+ ["28.2.2026","שבת בבוקר","103 הודעות. ההקפצה. הקבוצה שהייתה בדיחה הופכת לרגע לחפ\"ק."],
+ ["2.3.2026","מזל טוב לדוד","באמצע כל הבלגן. אמיתי: \"עשית אותי שמח בכל הבלגן הזה\"."],
+ ["8.3.2026","השקט הגדול","21 יום בלי הודעה אחת. נחמן הוא זה ששובר אותו."],
+ ["14.8.2026","שמעון מתחתן","אלעד: \"פאקינג שמעון ממחר נשומ\". ואז: \"נשוי\"."],
+ ["13.12.2026","בוט צרפתי","טיירי מביא את ברנדון ומבקש 5 שקל. קוזלו בפנים. דוד: \"אני עושה לך כזה בלי כסף\". ונולד שוקי."]
+];
+const tlEl=document.getElementById('tl');
+TL.forEach(t=>{const d=document.createElement('div');d.className='ev reveal';d.innerHTML=`<div class="d ltr">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p>`;tlEl.appendChild(d)});
+
+// typewriter
+const lines=["קראתי 6,433 הודעות.","יש לי דעה על כל אחד מכם.","כולל עליך, דוד."];
+let li=0,ci=0;const tp=document.getElementById('type');
+function typeStep(){const txt=lines.slice(0,li).join(' ')+(li<lines.length?(li?' ':'')+lines[li].slice(0,ci):'');tp.innerHTML=txt+'<span class="caret"></span>';
+ if(li<lines.length){ if(ci<lines[li].length){ci++;setTimeout(typeStep,45)} else {li++;ci=0;setTimeout(typeStep,550)} } }
+setTimeout(typeStep,600);
+
+// counters
+function countUp(el){const to=+el.dataset.count;const t0=performance.now();const d=1400;
+ (function f(t){const p=Math.min(1,(t-t0)/d);const e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('he-IL');if(p<1)requestAnimationFrame(f)})(t0)}
+setTimeout(()=>document.querySelectorAll('[data-count]').forEach(countUp),400);
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');
+  if(t.id==='numbers')drawBars('msgs');
+  t.querySelectorAll('.p[data-h]').forEach((p,i)=>setTimeout(()=>p.style.height=p.dataset.h+'%',150+i*120));
+  io.unobserve(t)}),{threshold:.18});
+document.querySelectorAll('.reveal,.case').forEach(e=>io.observe(e));
+
+// progress
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+// confetti
+const cv=document.getElementById('conf'),cx=cv.getContext('2d');let parts=[];
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}resize();addEventListener('resize',resize);
+function burst(){const cols=["#f2c230","#ffdf6e","#7f9a3c","#8a5a2b","#f4ecdc"];for(let i=0;i<160;i++)parts.push({x:cv.width/2,y:cv.height*.7,vx:(Math.random()-.5)*22*devicePixelRatio,vy:(-Math.random()*22-8)*devicePixelRatio,g:.55*devicePixelRatio,s:(Math.random()*7+4)*devicePixelRatio,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:140});
+ if(parts.length===160)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0);parts.forEach(p=>{p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(parts.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+document.getElementById('party').onclick=burst;
+</script>
+</body>
+</html>
